@@ -54,6 +54,7 @@ function write(dir, files) {
 // ---------------------------------------------------------------- tarballs
 
 function pack() {
+  mkdirSync(tarballs, { recursive: true });
   const sources = {
     core: join(root, "packages/core"),
     angular: join(root, "packages/angular/dist"),
@@ -62,11 +63,12 @@ function pack() {
   for (const [name, dir] of Object.entries(sources)) {
     const built = name === "angular" ? dir : join(dir, "dist");
     if (!existsSync(built)) throw new Error(`${name} is not built: run "pnpm build" first`);
-    run("pnpm", ["pack", "--pack-destination", tarballs], dir);
+    // A fixed file name, so nothing here changes when the packages are versioned.
+    run("pnpm", ["pack", "--out", join(tarballs, `ngx-skullet-${name}.tgz`)], dir);
   }
 }
 
-const tarball = (name) => `file:${join(tarballs, `ngx-skullet-${name}-0.0.0.tgz`)}`;
+const tarball = (name) => `file:${join(tarballs, `ngx-skullet-${name}.tgz`)}`;
 
 /** Each app is its own pnpm workspace root, so nothing resolves from the repository. */
 const workspaceFile = `packages:

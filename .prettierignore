@@ -5,3 +5,5 @@ pnpm-lock.yaml
 matrix/*/public/skullet.iife.js
 matrix/.work
 site/pnpm-lock.yaml
+# Written by Changesets.
+CHANGELOG.md

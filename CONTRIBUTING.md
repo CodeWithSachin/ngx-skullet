@@ -26,7 +26,7 @@ pnpm build
 
 ## Releasing
 
-Merging to `main` makes the release workflow open or update a "Version Packages" pull request. Merging that pull request publishes to npm. Releases stay off until a maintainer sets the repository variable `RELEASE_ENABLED` to `true` and adds an `NPM_TOKEN` secret.
+Versions and changelogs come from the changeset files in pull requests; nobody edits version numbers by hand. See [RELEASING.md](RELEASING.md).
 
 ## Branch protection
 
