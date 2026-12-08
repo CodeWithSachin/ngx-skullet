@@ -26,3 +26,11 @@ pnpm build
 ## Releasing
 
 Merging to `main` makes the release workflow open or update a "Version Packages" pull request. Merging that pull request publishes to npm. Releases stay off until a maintainer sets the repository variable `RELEASE_ENABLED` to `true` and adds an `NPM_TOKEN` secret.
+
+## Branch protection
+
+The rules for `main` are kept in `.github/rulesets/protect-main.json`: pull requests only, the `check` and `versions` jobs must pass, linear history, no force pushes or deletion. GitHub only allows rulesets on public repositories or paid plans; apply them with:
+
+```bash
+gh api -X POST repos/CodeWithSachin/ngx-skullet/rulesets --input .github/rulesets/protect-main.json
+```

@@ -90,7 +90,9 @@ describe("paintLayer", () => {
     const boot = layer.attachShadow({ mode: "open" });
     boot.adoptedStyleSheets = [sheet!];
     paintLayer(layer, SHAPES);
-    expect(boot.adoptedStyleSheets).toEqual([sheet]);
+    // Identity, not deep equality: comparing two CSSStyleSheet objects structurally differs by browser.
+    expect(boot.adoptedStyleSheets).toHaveLength(1);
+    expect(boot.adoptedStyleSheets[0]).toBe(sheet);
   });
 
   it("clearLayer removes bars but keeps the root", () => {
