@@ -1,0 +1,14 @@
+# matrix/* is deliberately NOT part of the workspace: those apps install the
+# packed tarballs against their own Angular major, with their own lockfiles.
+packages:
+  - "packages/*"
+
+# Peer ranges are tested honestly: nothing is installed or tolerated silently.
+autoInstallPeers: false
+strictPeerDependencies: true
+
+# Only these dependencies may run install scripts.
+allowBuilds:
+  # Only used by sass watch mode inside ng-packagr; not needed here.
+  "@parcel/watcher": false
+  esbuild: true

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ng22-ssr-spike",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "matrix/ng22-ssr", "exec", "ng", "serve", "--port", "4210"],
+      "port": 4210
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+packages:
+  - '.'
+
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
+
+# Until the packages are published, the adapter's dependency on the engine
+# must also resolve to the local tarball.
+overrides:
+  '@ngx-skullet/core': 'file:../tarballs/ngx-skullet-core-0.0.0.tgz'

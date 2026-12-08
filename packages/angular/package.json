@@ -1,0 +1,39 @@
+{
+  "name": "@ngx-skullet/angular",
+  "version": "0.0.0",
+  "description": "Angular skeletons measured from real content: they take exactly the space of what they stand in for.",
+  "license": "MIT",
+  "sideEffects": false,
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json && node scripts/fix-manifest.mjs",
+    "pretest": "pnpm run build",
+    "test": "vitest run && node scripts/check-types.mjs",
+    "typecheck": "ngc -p tsconfig.lib.json --noEmit",
+    "test:types": "node scripts/check-types.mjs"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=19.0.0 <24.0.0",
+    "@angular/core": ">=19.0.0 <24.0.0"
+  },
+  "dependencies": {
+    "@ngx-skullet/core": "workspace:^",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/common": "~19.0.0",
+    "@angular/compiler": "~19.0.0",
+    "@angular/compiler-cli": "~19.0.0",
+    "@angular/core": "~19.0.0",
+    "@angular/platform-browser": "~19.0.0",
+    "@angular/platform-browser-dynamic": "~19.0.7",
+    "@types/node": "^24.0.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "ng-packagr": "~19.0.0",
+    "playwright": "^1.65.2",
+    "rxjs": "~7.8.0",
+    "typescript": "~5.6.0",
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2",
+    "zone.js": "~0.15.0"
+  }
+}

@@ -1,0 +1,13 @@
+ngx-skullet
+===========
+
+This project is an independent, from-scratch implementation for Angular of the
+behaviour pioneered by Skullet (https://github.com/lochie/skullet), which is
+MIT licensed, copyright its authors. Skullet is the behavioural reference for
+this library. No Skullet source code is included here.
+
+If any file is ever ported or adapted from Skullet (including layouts from its
+test corpus), that file must carry Skullet's MIT copyright notice and be listed
+below.
+
+Ported files: none.

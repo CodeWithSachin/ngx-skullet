@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ngx-skullet hydration spike</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  </head>
+  <body>
+    <app-root></app-root>
+    <!--
+      Stand-in for the boot script (engine module 12). Classic scripts placed
+      after the app root run before Angular's module scripts, so this paints
+      the skeleton from server HTML before hydration starts. It also records
+      what happens to the painted nodes so the spike can report it.
+    -->
+    <script src="skullet.iife.js"></script>
+    <script>
+      (function () {
+        var spike = (window.__skSpike = { boot: [], removedBars: 0, layerReplaced: false });
+        document.querySelectorAll('[data-sk-layer]').forEach(function (layer) {
+          var content = layer.parentElement.querySelector('[data-sk-content]');
+          var shapes = NgxSkullet.skeletonize(content, layer);
+          spike.boot.push({ layer: layer, root: layer.shadowRoot, bars: shapes.length });
+          new MutationObserver(function (records) {
+            records.forEach(function (r) {
+              spike.removedBars += r.removedNodes.length;
+            });
+          }).observe(layer.shadowRoot, { childList: true });
+          new MutationObserver(function (records) {
+            records.forEach(function (r) {
+              r.removedNodes.forEach(function (n) {
+                if (n === layer) spike.layerReplaced = true;
+              });
+            });
+          }).observe(layer.parentElement, { childList: true });
+        });
+      })();
+    </script>
+  </body>
+</html>
