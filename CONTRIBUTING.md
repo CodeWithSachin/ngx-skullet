@@ -21,16 +21,13 @@ pnpm build
 - `packages/core`: DOM-only engine. No framework imports.
 - `packages/angular`: Angular adapter. It is built with the oldest Angular major that still receives security fixes (currently 21), in partial compilation mode, and must use only APIs that exist in Angular 19.0. The `ng19.0` matrix app is what proves the built package still compiles and runs on the floor of the peer range. Its tests run against the built package.
 - `packages/element`: `<skullet-reveal>` custom element.
+- `site/`: the documentation site (Angular 22, prerendered). Outside the pnpm workspace; it installs the built packages, so run `pnpm --dir site install` again after rebuilding them.
 - `matrix/`: apps that install the packed tarballs. They are deliberately outside the pnpm workspace.
 
 ## Releasing
 
-Merging to `main` makes the release workflow open or update a "Version Packages" pull request. Merging that pull request publishes to npm. Releases stay off until a maintainer sets the repository variable `RELEASE_ENABLED` to `true` and adds an `NPM_TOKEN` secret.
+Versions and changelogs come from the changeset files in pull requests; nobody edits version numbers by hand. See [RELEASING.md](RELEASING.md).
 
 ## Branch protection
 
-The rules for `main` are kept in `.github/rulesets/protect-main.json`: pull requests only, the `check` and `versions` jobs must pass, linear history, no force pushes or deletion. GitHub only allows rulesets on public repositories or paid plans; apply them with:
-
-```bash
-gh api -X POST repos/CodeWithSachin/ngx-skullet/rulesets --input .github/rulesets/protect-main.json
-```
+`main` is protected by the ruleset in `.github/rulesets/protect-main.json`: pull requests only, the `check` and `versions` jobs must pass, linear history, no force pushes or deletion.

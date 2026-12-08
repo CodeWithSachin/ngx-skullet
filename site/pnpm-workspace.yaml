@@ -1,0 +1,16 @@
+# The site is its own workspace root, outside the repository workspace, so it
+# resolves Angular 22 on its own. The two library packages are copied in from
+# their built output: run "pnpm build" in the repository root first, and
+# "pnpm install" here again after rebuilding them.
+packages:
+  - "."
+
+allowBuilds:
+  "@parcel/watcher": false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
+
+# The adapter depends on the engine by version; point that at the local build too.
+overrides:
+  "@ngx-skullet/core": "file:../packages/core"

@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@ngx-skullet/core': file:../tarballs/ngx-skullet-core-0.0.0.tgz
+  '@ngx-skullet/core': file:../tarballs/ngx-skullet-core.tgz
 
 importers:
 
@@ -36,11 +36,11 @@ importers:
         specifier: ^22.3.0
         version: 22.3.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-server@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.2)(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/router@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))
       '@ngx-skullet/angular':
-        specifier: file:../tarballs/ngx-skullet-angular-0.0.0.tgz
-        version: file:../tarballs/ngx-skullet-angular-0.0.0.tgz(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-server@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.2)(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))
+        specifier: file:../tarballs/ngx-skullet-angular.tgz
+        version: file:../tarballs/ngx-skullet-angular.tgz(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-server@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.2)(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))
       '@ngx-skullet/core':
-        specifier: file:../tarballs/ngx-skullet-core-0.0.0.tgz
-        version: file:../tarballs/ngx-skullet-core-0.0.0.tgz
+        specifier: file:../tarballs/ngx-skullet-core.tgz
+        version: file:../tarballs/ngx-skullet-core.tgz
       express:
         specifier: ^5.1.0
         version: 5.3.0(supports-color@8.1.1)
@@ -848,8 +848,8 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
-  '@ngx-skullet/angular@file:../tarballs/ngx-skullet-angular-0.0.0.tgz':
-    resolution: {integrity: sha512-YcP69F79TzK3OgMe+A+mhO9Tkiur/OgXt8ELx7XJS+uIENolaSyDsLF3YG2+DxKVM/4JG/XHDpX3rwqMTgwUJw==, tarball: file:../tarballs/ngx-skullet-angular-0.0.0.tgz}
+  '@ngx-skullet/angular@file:../tarballs/ngx-skullet-angular.tgz':
+    resolution: {integrity: sha512-89wd2Vza0fDstnXWD+hB7LPj2KlxSTGeYXvn3yfaMOpoFTkcfqNWj6WEqFsB7OMsuUPLUuGyc9aPst796yeLyw==, tarball: file:../tarballs/ngx-skullet-angular.tgz}
     version: 0.0.0
     peerDependencies:
       '@angular/common': '>=19.0.0 <24.0.0'
@@ -859,8 +859,8 @@ packages:
       '@angular/platform-server':
         optional: true
 
-  '@ngx-skullet/core@file:../tarballs/ngx-skullet-core-0.0.0.tgz':
-    resolution: {integrity: sha512-auVGhwgxp9BZMOc+qQ+GiiBKh0TQq6viKK8t1f64aWB9pRlVdJVULAXW2mvB4kdw6qLCa/NJZ7iazTUNziFmLQ==, tarball: file:../tarballs/ngx-skullet-core-0.0.0.tgz}
+  '@ngx-skullet/core@file:../tarballs/ngx-skullet-core.tgz':
+    resolution: {integrity: sha512-/DWHij7daIkXN/llE9MFNEXuWL7haChw8Ul14imcfeczxf6PLNc884VPZ8TOlOypWNLN1ksVUHU6lDO5DN4bpw==, tarball: file:../tarballs/ngx-skullet-core.tgz}
     version: 0.0.0
 
   '@oxc-parser/binding-android-arm-eabi@0.158.0':
@@ -3140,16 +3140,16 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@ngx-skullet/angular@file:../tarballs/ngx-skullet-angular-0.0.0.tgz(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-server@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.2)(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))':
+  '@ngx-skullet/angular@file:../tarballs/ngx-skullet-angular.tgz(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-server@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.2)(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))':
     dependencies:
       '@angular/common': 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
-      '@ngx-skullet/core': file:../tarballs/ngx-skullet-core-0.0.0.tgz
+      '@ngx-skullet/core': file:../tarballs/ngx-skullet-core.tgz
       tslib: 2.9.1
     optionalDependencies:
       '@angular/platform-server': 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.2)(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)
 
-  '@ngx-skullet/core@file:../tarballs/ngx-skullet-core-0.0.0.tgz': {}
+  '@ngx-skullet/core@file:../tarballs/ngx-skullet-core.tgz': {}
 
   '@oxc-parser/binding-android-arm-eabi@0.158.0':
     optional: true

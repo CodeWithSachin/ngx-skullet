@@ -23,8 +23,8 @@
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "@ngx-skullet/core": "file:../tarballs/ngx-skullet-core-0.0.0.tgz",
-    "@ngx-skullet/angular": "file:../tarballs/ngx-skullet-angular-0.0.0.tgz"
+    "@ngx-skullet/core": "file:../tarballs/ngx-skullet-core.tgz",
+    "@ngx-skullet/angular": "file:../tarballs/ngx-skullet-angular.tgz"
   },
   "devDependencies": {
     "@angular/build": "^22.3.0",

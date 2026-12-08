@@ -30,3 +30,6 @@ jobs:
       - run: pnpm format:check
       - run: pnpm --filter @ngx-skullet/core exec playwright install --with-deps chromium firefox webkit
       - run: pnpm test
+      # The docs site consumes the built packages on Angular 22; a broken build must fail here, not at deploy.
+      - run: pnpm --dir site install --frozen-lockfile
+      - run: pnpm --dir site exec ng build
