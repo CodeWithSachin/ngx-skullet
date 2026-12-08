@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      tooling:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # The adapter is built with the oldest supported Angular on purpose.
+      - dependency-name: "@angular/*"
+      - dependency-name: ng-packagr
+      - dependency-name: zone.js
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

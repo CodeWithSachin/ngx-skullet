@@ -3,6 +3,21 @@
   "version": "0.0.0",
   "description": "Angular skeletons measured from real content: they take exactly the space of what they stand in for.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeWithSachin/ngx-skullet.git",
+    "directory": "packages/angular"
+  },
+  "homepage": "https://github.com/CodeWithSachin/ngx-skullet#readme",
+  "bugs": "https://github.com/CodeWithSachin/ngx-skullet/issues",
+  "keywords": [
+    "angular",
+    "skeleton",
+    "skeleton-loader",
+    "loading",
+    "placeholder",
+    "ssr"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json && node scripts/fix-manifest.mjs",
@@ -42,5 +57,10 @@
     "vite": "^8.0.0",
     "vitest": "^5.1.2",
     "zone.js": "~0.15.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "directory": "dist"
   }
 }

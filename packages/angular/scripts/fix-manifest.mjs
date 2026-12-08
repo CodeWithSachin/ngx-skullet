@@ -15,4 +15,7 @@ for (const [name, range] of Object.entries(manifest.dependencies ?? {})) {
     prefix === "*" || prefix === "" ? version : `${prefix[0]}${version}`;
 }
 
+// "directory" tells pnpm to publish this dist folder; inside it, it would point nowhere.
+if (manifest.publishConfig) delete manifest.publishConfig.directory;
+
 writeFileSync(distManifest, `${JSON.stringify(manifest, null, 2)}\n`);

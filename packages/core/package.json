@@ -3,6 +3,21 @@
   "version": "0.0.0",
   "description": "Framework-free skeleton engine: measures real content into a skeleton that takes exactly its final space.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeWithSachin/ngx-skullet.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/CodeWithSachin/ngx-skullet#readme",
+  "bugs": "https://github.com/CodeWithSachin/ngx-skullet/issues",
+  "keywords": [
+    "angular",
+    "skeleton",
+    "skeleton-loader",
+    "loading",
+    "placeholder",
+    "ssr"
+  ],
   "type": "module",
   "sideEffects": false,
   "files": [
@@ -35,5 +50,9 @@
     "typescript": "~6.0.0",
     "vite": "^8.0.0",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
