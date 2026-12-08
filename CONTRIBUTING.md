@@ -19,7 +19,7 @@ pnpm build
 ## Layout
 
 - `packages/core`: DOM-only engine. No framework imports.
-- `packages/angular`: Angular adapter, built with the oldest supported Angular major (the latest 19.x patch) so one build serves every supported major. The `ng19.0` matrix app proves it still runs on 19.0 itself. Its tests run against the built package.
+- `packages/angular`: Angular adapter. It is built with the oldest Angular major that still receives security fixes (currently 21), in partial compilation mode, and must use only APIs that exist in Angular 19.0. The `ng19.0` matrix app is what proves the built package still compiles and runs on the floor of the peer range. Its tests run against the built package.
 - `packages/element`: `<skullet-reveal>` custom element.
 - `matrix/`: apps that install the packed tarballs. They are deliberately outside the pnpm workspace.
 

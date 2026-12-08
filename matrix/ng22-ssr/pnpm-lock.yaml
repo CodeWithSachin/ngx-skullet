@@ -849,7 +849,7 @@ packages:
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
   '@ngx-skullet/angular@file:../tarballs/ngx-skullet-angular-0.0.0.tgz':
-    resolution: {integrity: sha512-5Ix7I/KMjV+tKxpb66/lPeiR1lWc6ddX+OrrBmZ2NuNtVGpLHwFL5QLeWzKWXrzJTz7kXiwWpZ+/9BhkDpMHkQ==, tarball: file:../tarballs/ngx-skullet-angular-0.0.0.tgz}
+    resolution: {integrity: sha512-YcP69F79TzK3OgMe+A+mhO9Tkiur/OgXt8ELx7XJS+uIENolaSyDsLF3YG2+DxKVM/4JG/XHDpX3rwqMTgwUJw==, tarball: file:../tarballs/ngx-skullet-angular-0.0.0.tgz}
     version: 0.0.0
     peerDependencies:
       '@angular/common': '>=19.0.0 <24.0.0'
@@ -860,7 +860,7 @@ packages:
         optional: true
 
   '@ngx-skullet/core@file:../tarballs/ngx-skullet-core-0.0.0.tgz':
-    resolution: {integrity: sha512-fypoaGHMK6g1gkrVbhWYlgrb52XuNWEbvdoC+5WZjn9KSnYv0RKlNnZNx7+vvwXbm5bs982rJRPVgHhAuOGniw==, tarball: file:../tarballs/ngx-skullet-core-0.0.0.tgz}
+    resolution: {integrity: sha512-auVGhwgxp9BZMOc+qQ+GiiBKh0TQq6viKK8t1f64aWB9pRlVdJVULAXW2mvB4kdw6qLCa/NJZ7iazTUNziFmLQ==, tarball: file:../tarballs/ngx-skullet-core-0.0.0.tgz}
     version: 0.0.0
 
   '@oxc-parser/binding-android-arm-eabi@0.158.0':

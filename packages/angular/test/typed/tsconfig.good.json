@@ -3,7 +3,7 @@
   "compilerOptions": {
     "noEmit": true,
     "baseUrl": ".",
-    "paths": { "@ngx-skullet/angular": ["../../dist/index.d.ts"] }
+    "paths": { "@ngx-skullet/angular": ["../../dist/types/ngx-skullet-angular.d.ts"] }
   },
   "angularCompilerOptions": { "compilationMode": "full", "strictTemplates": true },
   "files": ["good.ts"]

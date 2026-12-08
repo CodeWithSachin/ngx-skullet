@@ -1,9 +1,4 @@
-import {
-  Component,
-  provideExperimentalZonelessChangeDetection,
-  type Provider,
-  type Type,
-} from "@angular/core";
+import { Component, provideZonelessChangeDetection, type Provider, type Type } from "@angular/core";
 import { type ComponentFixture, TestBed } from "@angular/core/testing";
 import { provideSkullet, type SkulletConfig } from "@ngx-skullet/angular";
 
@@ -28,7 +23,7 @@ export async function render<C>(
   config: SkulletConfig = FAST,
 ): Promise<ComponentFixture<C>> {
   TestBed.configureTestingModule({
-    providers: [provideExperimentalZonelessChangeDetection(), provideSkullet(config)],
+    providers: [provideZonelessChangeDetection(), provideSkullet(config)],
   });
   const fixture = TestBed.createComponent(type);
   const el = fixture.nativeElement as HTMLElement;

@@ -10,8 +10,9 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
     ignore:
-      # The adapter is built with the oldest supported Angular major on purpose;
-      # security updates within that major still arrive as Dependabot alerts.
+      # The adapter's Angular toolchain is moved by hand, one major at a time, when
+      # the current one stops receiving security fixes. Patch updates within the
+      # major still arrive as Dependabot security updates.
       - dependency-name: "@angular/*"
       - dependency-name: ng-packagr
       - dependency-name: zone.js

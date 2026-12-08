@@ -1,4 +1,4 @@
-import { provideExperimentalZonelessChangeDetection, signal } from "@angular/core";
+import { provideZonelessChangeDetection, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import {
   forgetShapes,
@@ -60,7 +60,7 @@ describe("<sk-skeleton>", () => {
       [SkeletonComponent, SkContent],
       class extends Profile {},
     );
-    TestBed.configureTestingModule({ providers: [provideExperimentalZonelessChangeDetection()] });
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
     const fixture = TestBed.createComponent(Bare);
     const el = fixture.nativeElement as HTMLElement;
     document.body.append(el);
