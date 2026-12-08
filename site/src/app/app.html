@@ -1,0 +1,276 @@
+<header class="top">
+  <a class="brand" href="#top">ngx-skullet</a>
+  <nav aria-label="Sections">
+    <a href="#start">Get started</a>
+    <a href="#playground">Playground</a>
+    <a href="#ssr">SSR</a>
+    <a href="#theming">Theming</a>
+    <a href="#element">Web component</a>
+    <a href="#api">API</a>
+    <a [href]="repo">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Skeletons measured from your real markup</h1>
+    <p class="lead">
+      ngx-skullet renders your template with stand-in data, measures it, and paints a skeleton that
+      takes exactly that space. When the data arrives, the same view fades in and nothing moves.
+    </p>
+
+    <div class="demo">
+      <sk-skeleton [data]="user()" [sample]="sampleUser" key="hero" label="Loading profile">
+        <ng-template [skContent]="user()" let-u>
+          <article class="profile">
+            <div class="avatar"></div>
+            <div>
+              <h3>{{ u.name }}</h3>
+              <p class="role">{{ u.role }}</p>
+              <p>{{ u.bio }}</p>
+              <button type="button" class="primary">Follow</button>
+            </div>
+          </article>
+        </ng-template>
+      </sk-skeleton>
+      <p class="demo-bar">
+        <button type="button" (click)="replay()">Replay</button>
+        <span>This page was prerendered with the skeleton above already painted.</span>
+      </p>
+    </div>
+  </section>
+
+  <p class="notice">
+    <strong>Pre-release.</strong> The packages are not on npm yet; the install commands below will
+    work from version 1.0.
+  </p>
+
+  <section id="start">
+    <h2>Get started</h2>
+    <p>Works with Angular 19 and later, zoneless or with zone.js.</p>
+    <pre><code>{{ code.install }}</code></pre>
+    <p>
+      Wrap the part of the template that waits for data. <code>[data]</code> is the real value;
+      <code>[sample]</code> is stand-in data of realistic length that the skeleton is measured from.
+    </p>
+    <pre><code>{{ code.component }}</code></pre>
+    <p>
+      Passing the value to <code>[skContent]</code> is what types the template variable: inside the
+      template <code>user</code> is a <code>User</code>, never null.
+    </p>
+
+    <h3>Shorter: the structural form</h3>
+    <p>For a single element, the same thing in one line:</p>
+    <pre><code>{{ code.structural }}</code></pre>
+    <div class="demo">
+      <p class="plain" *skSkeleton="user(); sample: sampleUser; let u">
+        {{ u.name }} is a {{ u.role.toLowerCase() }}.
+      </p>
+    </div>
+
+    <h3>Markup you already have</h3>
+    <p>
+      When there is no data to wait for in the template, put <code>[skReveal]</code> on an element
+      and its own content becomes the skeleton while the value is true.
+    </p>
+    <pre><code>{{ code.reveal }}</code></pre>
+
+    <h3>Empty and error states</h3>
+    <p>
+      Add <code>skEmpty</code> and <code>skError</code> templates. With <code>[resource]</code> the
+      component reads loading, error and value from a <code>resource()</code> or
+      <code>httpResource()</code> itself.
+    </p>
+    <pre><code>{{ code.states }}</code></pre>
+
+    <h3>Remember the real shape</h3>
+    <p>
+      Give a skeleton a <code>key</code> and the shape of the real content is saved in
+      <code>localStorage</code> (layout only, never text). On the next visit the skeleton is drawn
+      from that shape instead of the sample. Call <code>forgetShapes()</code> on sign-out.
+    </p>
+  </section>
+
+  <section id="playground">
+    <h2>Playground</h2>
+    <p>
+      Reload the list, change how it reveals, or overlay the measured bars on the content to see how
+      closely they line up.
+    </p>
+    <div class="demo">
+      <app-playground />
+    </div>
+  </section>
+
+  <section id="config">
+    <h2>Configuration</h2>
+    <p>Everything is optional. Provide it for the whole app, a route, or one component.</p>
+    <pre><code>{{ code.config }}</code></pre>
+    <ul>
+      <li>
+        <strong>smart</strong> picks one of the other reveal modes from the shape of the skeleton.
+      </li>
+      <li><strong>together</strong> crossfades everything at once.</li>
+      <li><strong>sequence</strong> reveals piece by piece in document order.</li>
+      <li><strong>sweep</strong> reveals from top to bottom by position.</li>
+    </ul>
+    <p>
+      People who ask their system for reduced motion get no shimmer and no fade: content simply
+      replaces the skeleton.
+    </p>
+  </section>
+
+  <section id="ssr">
+    <h2>Server rendering</h2>
+    <p>
+      Add one provider to the server configuration. The server renders the skeleton's markup, and a
+      small inline script paints it before Angular loads. Hydration then adopts those same elements,
+      so there is no blank frame and no layout shift.
+    </p>
+    <pre><code>{{ code.ssr }}</code></pre>
+    <ul>
+      <li>No <code>ngSkipHydration</code> is needed.</li>
+      <li>
+        Under a Content Security Policy the script carries Angular's nonce
+        (<code>ngCspNonce</code>); no <code>'unsafe-inline'</code> is required for scripts or
+        styles.
+      </li>
+      <li>
+        With JavaScript turned off, the space is reserved but stays empty: the skeleton is painted
+        by script.
+      </li>
+    </ul>
+  </section>
+
+  <section id="theming">
+    <h2>Theming</h2>
+    <p>
+      Colours, radius and speed are CSS custom properties that inherit, so you can set them on any
+      ancestor. Skeletons are light by default; <code>mode: 'dark'</code> or
+      <code>'auto'</code> switches the built-in palette.
+    </p>
+    <pre><code>{{ code.theme }}</code></pre>
+    <div class="demo themed">
+      <section [skReveal]="themed()" skRevealLabel="Loading themed card">
+        <h3>Themed skeleton</h3>
+        <p>These bars use the four custom properties above, set on the surrounding card.</p>
+        <button type="button" class="primary" (click)="replayThemed()">Show the skeleton</button>
+      </section>
+    </div>
+    <h3>Leave things out, or block them in</h3>
+    <pre><code>{{ code.ignore }}</code></pre>
+  </section>
+
+  <section id="a11y">
+    <h2>Accessibility</h2>
+    <ul>
+      <li>
+        While loading, the container has <code>aria-busy="true"</code> and your
+        <code>label</code> as its accessible name.
+      </li>
+      <li>
+        The hidden content is <code>inert</code> and <code>aria-hidden</code>: it cannot be focused,
+        clicked or read out.
+      </li>
+      <li>Bars are not in the accessibility tree and respect forced-colours mode.</li>
+    </ul>
+  </section>
+
+  <section id="element">
+    <h2>Web component</h2>
+    <p>
+      For Angular 18 and older, AngularJS, or no framework at all, <code>{{ pkg.element }}</code>
+      provides the same engine as a custom element.
+    </p>
+    <pre><code>{{ code.element }}</code></pre>
+  </section>
+
+  <section id="debug">
+    <h2>Debugging</h2>
+    <p>
+      A separate entry draws every bar as an outlined box over the still-visible content. It is
+      never part of your main bundle.
+    </p>
+    <pre><code>{{ code.debug }}</code></pre>
+  </section>
+
+  <section id="api">
+    <h2>API</h2>
+    <h3><code>&lt;sk-skeleton&gt;</code> and <code>*skSkeleton</code></h3>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>Input</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>data</code></td>
+            <td>The real value. Null or undefined means loading.</td>
+          </tr>
+          <tr>
+            <td><code>sample</code></td>
+            <td>Stand-in value the skeleton is measured from.</td>
+          </tr>
+          <tr>
+            <td><code>loading</code></td>
+            <td>Force the loading state on or off.</td>
+          </tr>
+          <tr>
+            <td><code>resource</code></td>
+            <td>A resource to read loading, error and value from (component form).</td>
+          </tr>
+          <tr>
+            <td><code>key</code></td>
+            <td>Remember the real shape across visits under this name.</td>
+          </tr>
+          <tr>
+            <td><code>remember</code></td>
+            <td>Set false to keep the key but store nothing (component form).</td>
+          </tr>
+          <tr>
+            <td><code>label</code></td>
+            <td>Accessible name while loading.</td>
+          </tr>
+          <tr>
+            <td><code>empty</code>, <code>error</code></td>
+            <td>Show the empty or error template (component form).</td>
+          </tr>
+          <tr>
+            <td><code>revealMode</code></td>
+            <td>Override the configured reveal for this skeleton.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The component form emits <code>(revealed)</code> each time content has replaced a skeleton.
+      The structural form has no outputs; use the component when you need the event.
+    </p>
+
+    <h3>Good to know</h3>
+    <ul>
+      <li>
+        Components inside a skeleton are created with the sample first, so their
+        <code>ngOnInit</code> and effects run with sample data. Keep them presentational.
+      </li>
+      <li>
+        If the real content is a different size from the sample, the page below moves once when it
+        arrives. A <code>key</code> avoids that from the second visit on.
+      </li>
+      <li>
+        Configuration is read when a skeleton is created; changing it later needs a new instance.
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>
+    MIT licensed. Inspired by
+    <a href="https://github.com/lochie/skullet">Skullet</a> by Lochie Axon.
+    <a [href]="repo">Source on GitHub</a>.
+  </p>
+</footer>

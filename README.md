@@ -2,7 +2,9 @@
 
 Skeleton loaders for Angular that are measured from your real markup, so they take exactly the space of the content they stand in for and nothing moves when the data arrives.
 
-> Pre-release. Nothing is published to npm yet and the API can still change.
+**[Documentation and live demos](https://codewithsachin.github.io/ngx-skullet/)**
+
+> Pre-release. Nothing is published to npm yet.
 
 ```html
 <sk-skeleton [data]="user()" [sample]="sampleUser" key="profile" label="Loading profile">
@@ -34,6 +36,8 @@ pnpm test         # browser tests (Chromium, Firefox, WebKit)
 pnpm matrix       # build and smoke-test apps on Angular 19–22, 16 and AngularJS
 pnpm lint && pnpm format:check && pnpm typecheck
 ```
+
+The docs site lives in `site/` and uses the built packages: `pnpm build`, then `pnpm --dir site install` and `pnpm --dir site start`.
 
 `SK_BROWSERS=chromium,webkit pnpm test` limits the browsers used. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 
