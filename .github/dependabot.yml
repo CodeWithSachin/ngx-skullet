@@ -10,7 +10,8 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
     ignore:
-      # The adapter is built with the oldest supported Angular on purpose.
+      # The adapter is built with the oldest supported Angular major on purpose;
+      # security updates within that major still arrive as Dependabot alerts.
       - dependency-name: "@angular/*"
       - dependency-name: ng-packagr
       - dependency-name: zone.js

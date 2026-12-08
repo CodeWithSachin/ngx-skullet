@@ -22,6 +22,9 @@ const work = join(here, ".work");
 
 const TARGETS = {
   // Angular adapter. 19 and 20 run with zone.js, 21 and 22 zoneless.
+  // The floor of the peer range, pinned. The adapter is built with a later 19.x
+  // for security fixes, so this is what proves it still works on 19.0 itself.
+  "ng19.0": { kind: "angular", angular: "~19.0.0", typescript: "~5.6.0", zone: true },
   ng19: { kind: "angular", angular: "^19.0.0", typescript: "~5.8.0", zone: true },
   ng20: { kind: "angular", angular: "^20.0.0", typescript: "~5.9.0", zone: true },
   ng21: { kind: "angular", angular: "^21.0.0", typescript: "~5.9.0", zone: false },
