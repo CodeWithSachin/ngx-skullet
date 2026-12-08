@@ -1,4 +1,4 @@
-import { signal } from "@angular/core";
+import { provideExperimentalZonelessChangeDetection, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import {
   forgetShapes,
@@ -51,6 +51,27 @@ describe("<sk-skeleton>", () => {
     [SkeletonComponent, SkContent, SkError],
     Profile,
   );
+
+  it("exposes its key and hides the ghost without an inline style, for the boot script and CSP", async () => {
+    const Bare = host(
+      `<sk-skeleton [data]="user()" [sample]="sample" key="profile">
+         <ng-template [skContent]="user()" let-u>${CARD}</ng-template>
+       </sk-skeleton>`,
+      [SkeletonComponent, SkContent],
+      class extends Profile {},
+    );
+    TestBed.configureTestingModule({ providers: [provideExperimentalZonelessChangeDetection()] });
+    const fixture = TestBed.createComponent(Bare);
+    const el = fixture.nativeElement as HTMLElement;
+    document.body.append(el);
+    fixture.detectChanges();
+    const content = el.querySelector<HTMLElement>("[data-sk-content]")!;
+    expect(el.querySelector("sk-skeleton")!.getAttribute("data-sk-key")).toBe("profile");
+    expect(content.hasAttribute("data-sk-ghost")).toBe(true);
+    // The engine has hidden it inline by now; the server-rendered attribute alone must be enough.
+    content.style.visibility = "";
+    expect(getComputedStyle(content).visibility).toBe("hidden");
+  });
 
   it("renders the sample hidden and paints its skeleton while there is no data", async () => {
     const fixture = await render(ProfileHost);

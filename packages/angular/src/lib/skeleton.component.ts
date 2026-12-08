@@ -45,11 +45,21 @@ type Pane = "loading" | "custom-loading" | "content" | "empty" | "error";
     "[attr.aria-busy]": 'isLoading() ? "true" : null',
     "[attr.aria-label]": "isLoading() ? label() ?? null : null",
     "[attr.data-sk-state]": "pane()",
+    // Lets the boot script find the remembered shape before Angular starts.
+    "[attr.data-sk-key]": "key() ?? null",
   },
   styles: `
     :host {
       display: block;
       position: relative;
+    }
+    /*
+      Hides server-rendered ghost content. A stylesheet rule, not an inline
+      style attribute, so it also holds under a Content Security Policy
+      without 'unsafe-inline'.
+    */
+    [data-sk-ghost] {
+      visibility: hidden;
     }
   `,
   template: `
@@ -77,7 +87,6 @@ type Pane = "loading" | "custom-loading" | "content" | "empty" | "error";
           [attr.data-sk-ghost]="bornGhost"
           [attr.inert]="bornGhost"
           [attr.aria-hidden]="bornGhost === '' ? 'true' : null"
-          [style.visibility]="bornGhost === '' ? 'hidden' : null"
         >
           @if (context(); as ctx) {
             <ng-container *ngTemplateOutlet="template() ?? null; context: ctx" />

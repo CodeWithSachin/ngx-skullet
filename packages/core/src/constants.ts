@@ -10,6 +10,10 @@ export const ATTR = {
    * hidden state is its own to remove, not the author's to restore.
    */
   ghost: "data-sk-ghost",
+  /** On the container: the key its real shape is remembered under, so the boot script can find it. */
+  key: "data-sk-key",
+  /** On a layer the boot script painted from memory, reserving the container's min-height. */
+  booted: "data-sk-booted",
   /** Skip this element and everything inside it. */
   ignore: "data-sk-ignore",
   /** Draw this element as one solid block instead of walking into it. */

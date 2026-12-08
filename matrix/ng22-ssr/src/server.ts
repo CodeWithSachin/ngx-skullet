@@ -5,24 +5,13 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
-
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
 
 /**
  * Serve static files from /browser
@@ -36,12 +25,30 @@ app.use(
 );
 
 /**
- * Handle all other requests by rendering the Angular application.
+ * Render the Angular application under a strict Content Security Policy: no
+ * 'unsafe-inline' for scripts or styles, one fresh nonce per response.
  */
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
+    .then(async (response) => {
+      if (!response) return next();
+      if (!response.headers.get('content-type')?.includes('text/html')) {
+        return writeResponseToNodeResponse(response, res);
+      }
+      const nonce = randomBytes(16).toString('base64');
+      const html = (await response.text()).replaceAll('SK_NONCE_PLACEHOLDER', nonce);
+      const headers = new Headers(response.headers);
+      headers.delete('content-length');
+      headers.set(
+        'Content-Security-Policy',
+        `default-src 'self'; script-src 'self' 'nonce-${nonce}'; style-src 'self' 'nonce-${nonce}'; img-src 'self' data:`,
+      );
+      return writeResponseToNodeResponse(
+        new Response(html, { status: response.status, headers }),
+        res,
+      );
+    })
     .catch(next);
 });
 

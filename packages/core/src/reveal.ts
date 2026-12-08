@@ -183,7 +183,10 @@ export class Reveal {
       container.style.position = "relative";
       this.restore.push(() => (container.style.position = before));
     }
-    this.minHeightBefore = container.style.minHeight;
+    // A min-height reserved by the boot script is the engine's own, not the author's.
+    const booted = layer.hasAttribute(ATTR.booted);
+    layer.removeAttribute(ATTR.booted);
+    this.minHeightBefore = booted ? "" : container.style.minHeight;
     this.restore.push(() => (container.style.minHeight = this.minHeightBefore));
   }
 

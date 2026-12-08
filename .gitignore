@@ -8,3 +8,4 @@ coverage/
 __screenshots__/
 test-results/
 playwright-report/
+.work/

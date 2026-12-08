@@ -15,9 +15,10 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Build first: the adapter and the element type-check and test against the engine's built output.
+      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm --filter @ngx-skullet/core exec playwright install --with-deps chromium firefox webkit
       - run: pnpm test
-      - run: pnpm build

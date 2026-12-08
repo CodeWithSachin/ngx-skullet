@@ -24,3 +24,4 @@ export {
 } from "./reveals";
 export { crossfade, type Crossfade } from "./fade";
 export { Reveal, type RevealOptions, type RevealState } from "./reveal";
+export { boot, type BootConfig } from "./boot";

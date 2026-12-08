@@ -7,7 +7,8 @@ export default defineConfig([
     target: "es2022",
     dts: true,
     sourcemap: true,
-    clean: true,
+    // dist is emptied by the build script; cleaning here would race the other builds.
+    clean: false,
     treeshake: true,
   },
   {
@@ -16,6 +17,18 @@ export default defineConfig([
     entry: { "skullet.iife": "src/index.ts" },
     format: ["iife"],
     globalName: "NgxSkullet",
+    target: "es2022",
+    minify: true,
+    sourcemap: false,
+    clean: false,
+    outExtension: () => ({ js: ".js" }),
+  },
+  {
+    // The boot script alone, as small as it gets. scripts/build-inline.mjs
+    // wraps this file's text into the "@ngx-skullet/core/inline" module.
+    entry: { "boot.iife": "src/boot.ts" },
+    format: ["iife"],
+    globalName: "__skBoot",
     target: "es2022",
     minify: true,
     sourcemap: false,

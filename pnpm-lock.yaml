@@ -20,6 +20,9 @@ importers:
       eslint-config-prettier:
         specifier: ^10.0.0
         version: 10.1.9(eslint@10.16.0(supports-color@7.2.0))
+      playwright:
+        specifier: ^1.65.2
+        version: 1.65.2
       prettier:
         specifier: ^3.10.0
         version: 3.10.2
@@ -57,6 +60,9 @@ importers:
       '@angular/platform-browser-dynamic':
         specifier: ~19.0.7
         version: 19.0.7(@angular/common@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.0.7(@angular/common@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1)))
+      '@angular/platform-server':
+        specifier: ~19.0.0
+        version: 19.0.7(@angular/common@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.0.7(@angular/common@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1)))
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.4
@@ -86,6 +92,34 @@ importers:
         version: 0.15.1
 
   packages/core:
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
+      '@vitest/browser-playwright':
+        specifier: ^5.1.2
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass@1.108.2))(vitest@5.1.2)
+      playwright:
+        specifier: ^1.65.2
+        version: 1.65.2
+      tsup:
+        specifier: ^9.0.0
+        version: 9.0.0(postcss@8.5.34)(typescript@6.0.3)
+      typescript:
+        specifier: ~6.0.0
+        version: 6.0.3
+      vite:
+        specifier: ^8.0.0
+        version: 8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass@1.108.2)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(less@4.9.1(supports-color@7.2.0))(sass@1.108.2))
+
+  packages/element:
+    dependencies:
+      '@ngx-skullet/core':
+        specifier: workspace:^
+        version: link:../core
     devDependencies:
       '@types/node':
         specifier: ^24.19.4
@@ -165,6 +199,16 @@ packages:
     peerDependenciesMeta:
       '@angular/animations':
         optional: true
+
+  '@angular/platform-server@19.0.7':
+    resolution: {integrity: sha512-0CE1qEbxCegXrO6wJLzCN5HrFWIxEqHptQ6BO5PKIj2XlwQL7KHwP6YKTnn7fC6aKz1f5Bb9mPs755nnXu8e8w==}
+    engines: {node: ^18.19.1 || ^20.11.1 || >=22.0.0}
+    peerDependencies:
+      '@angular/animations': 19.0.7
+      '@angular/common': 19.0.7
+      '@angular/compiler': 19.0.7
+      '@angular/core': 19.0.7
+      '@angular/platform-browser': 19.0.7
 
   '@babel/code-frame@7.29.17':
     resolution: {integrity: sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA==}
@@ -2613,6 +2657,10 @@ packages:
       utf-8-validate:
         optional: true
 
+  xhr2@0.2.1:
+    resolution: {integrity: sha512-sID0rrVCqkVNUn8t6xuv9+6FViXjUVXq8H5rWOH2rz9fDNQEd4g0EA2XlcEdJXRz5BMEn4O1pJFdT+z4YHhoWw==}
+    engines: {node: '>= 6'}
+
   y18n@5.0.8:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
     engines: {node: '>=10'}
@@ -2688,6 +2736,15 @@ snapshots:
       '@angular/common': 19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
       '@angular/core': 19.0.7(rxjs@7.8.2)(zone.js@0.15.1)
       tslib: 2.9.1
+
+  '@angular/platform-server@19.0.7(@angular/common@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.0.7(@angular/common@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1)))':
+    dependencies:
+      '@angular/common': 19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/compiler': 19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))
+      '@angular/core': 19.0.7(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/platform-browser': 19.0.7(@angular/common@19.0.7(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.0.7(rxjs@7.8.2)(zone.js@0.15.1))
+      tslib: 2.9.1
+      xhr2: 0.2.1
 
   '@babel/code-frame@7.29.17':
     dependencies:
@@ -4894,6 +4951,8 @@ snapshots:
       strip-ansi: 6.0.1
 
   ws@8.23.1: {}
+
+  xhr2@0.2.1: {}
 
   y18n@5.0.8: {}
 

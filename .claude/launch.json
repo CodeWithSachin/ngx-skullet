@@ -6,6 +6,13 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--dir", "matrix/ng22-ssr", "exec", "ng", "serve", "--port", "4210"],
       "port": 4210
+    },
+    {
+      "name": "ng22-ssr-csp",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["matrix/ng22-ssr/dist/ng22-ssr/server/server.mjs"],
+      "env": { "PORT": "4211" },
+      "port": 4211
     }
   ]
 }

@@ -19,17 +19,17 @@ const REAL: User = {
   bio: 'Wrote the first published algorithm intended for a machine, and saw that such machines could do far more than calculate.',
 };
 
-interface SpikeLog {
-  boot: { layer: Element; root: ShadowRoot; bars: number }[];
-  removedBars: number;
-  layerReplaced: boolean;
+interface BootRecord {
+  layer: Element;
+  root: ShadowRoot | null;
+  bars: Element[];
 }
 
 /**
  * SSR + hydration check for @ngx-skullet/angular on Angular 22 (zoneless).
- * The server renders both skeletons in their loading state; the stand-in boot
- * script in index.html paints them before Angular starts; data arrives 2.5s
- * after hydration.
+ * The server renders both skeletons in their loading state and
+ * provideSkulletSsr() inlines the boot script, which paints them before
+ * Angular starts. Data arrives 2.5s after hydration.
  */
 @Component({
   selector: 'app-root',
@@ -119,24 +119,49 @@ export class App {
     'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
   constructor() {
+    if (typeof document === 'undefined') return;
+    // This constructor runs before Angular hydrates anything, so what it sees
+    // was painted by the boot script alone.
+    const boot: BootRecord[] = [...document.querySelectorAll('[data-sk-layer]')].map((layer) => ({
+      layer,
+      root: layer.shadowRoot,
+      bars: [...(layer.shadowRoot?.querySelectorAll('.b') ?? [])],
+    }));
+    const violations: string[] = [];
+    document.addEventListener('securitypolicyviolation', (e) =>
+      violations.push(`${e.violatedDirective} ${e.blockedURI}`),
+    );
+    let shift = 0;
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries())
+          shift += (entry as unknown as { value: number }).value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    } catch {
+      shift = NaN; // not supported in this browser
+    }
+
+    const facts = () => {
+      const layers = [...document.querySelectorAll('[data-sk-layer]')];
+      return {
+        bootPaintedBeforeAngular: boot.map((b) => b.bars.length),
+        layerElementsSurvived: boot.every((b, i) => b.layer === layers[i]),
+        shadowRootsSurvived: boot.every((b) => b.root !== null && b.root === b.layer.shadowRoot),
+        bootBarsStillAttached: boot.map((b) => b.bars.filter((bar) => bar.isConnected).length),
+        barsNow: layers.map((l) => l.shadowRoot?.querySelectorAll('.b').length ?? 0),
+        stylesheetsPerLayer: layers.map((l) => l.shadowRoot?.adoptedStyleSheets.length),
+        cumulativeLayoutShift: shift,
+        cspViolations: violations,
+      };
+    };
+
     afterNextRender(() => {
-      // Let the boot script's mutation observers deliver before reading them.
-      setTimeout(() => {
-        const log = (window as unknown as { __skSpike?: SpikeLog }).__skSpike;
-        const layers = [...document.querySelectorAll('[data-sk-layer]')];
-        const facts = {
-          skeletonsBootPainted: log?.boot.length ?? 0,
-          bootBars: log?.boot.map((b) => b.bars),
-          layerElementsSurvivedHydration: log?.boot.every((b, i) => b.layer === layers[i]),
-          shadowRootsSurvivedHydration: log?.boot.every((b) => b.root === b.layer.shadowRoot),
-          barsNow: layers.map((l) => l.shadowRoot?.querySelectorAll('.b').length ?? 0),
-          barsRemovedSinceBoot: log?.removedBars,
-          layerElementReplaced: log?.layerReplaced,
-          stylesheetsPerLayer: layers.map((l) => l.shadowRoot?.adoptedStyleSheets.length),
-        };
-        this.report.set(JSON.stringify(facts, null, 2));
-      }, 0);
+      setTimeout(() => this.report.set(`after hydration\n${JSON.stringify(facts(), null, 2)}`), 0);
       setTimeout(() => this.user.set(REAL), 2500);
+      setTimeout(
+        () => this.report.update((r) => `${r}\nat the end\n${JSON.stringify(facts(), null, 2)}`),
+        4000,
+      );
     });
   }
 
